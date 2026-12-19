@@ -30,15 +30,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: TMP upgrade yarn lock
-        run: ./gradlew --no-daemon kotlinUpgradeYarnLock
-
-      - name: TMP upload lock
-        uses: actions/upload-artifact@v4
-        with:
-          name: yarnlock
-          path: kotlin-js-store/yarn.lock
-
       - name: Run tests and assemble
         run: ./gradlew --no-daemon --stacktrace :library:allTests :library:assemble
 
