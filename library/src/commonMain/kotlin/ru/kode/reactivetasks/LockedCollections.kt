@@ -4,20 +4,12 @@ import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlin.concurrent.Volatile
 
-actual fun <K, V> createConcurrentMutableMap(): MutableMap<K, V> {
-    return LockedMap()
-}
-
-actual fun <T> createConcurrentMutableList(): MutableList<T> {
-    return CopyOnWriteList()
-}
-
 /**
  * HashMap guarded by a single lock. [entries], [keys] and [values] return snapshot copies,
  * so iterating them never observes a concurrent modification.
  */
 // ponytail: one lock for the whole map, fine for the handful of tasks a ReactiveTasks instance holds
-private class LockedMap<K, V> : MutableMap<K, V> {
+internal class LockedMap<K, V> : MutableMap<K, V> {
     private val lock = SynchronizedObject()
     private val map = HashMap<K, V>()
 
@@ -44,7 +36,7 @@ private class LockedMap<K, V> : MutableMap<K, V> {
 }
 
 /** Same semantics as java.util.concurrent.CopyOnWriteArrayList: iterators work on a snapshot. */
-private class CopyOnWriteList<T> : AbstractMutableList<T>() {
+internal class CopyOnWriteList<T> : AbstractMutableList<T>() {
     private val lock = SynchronizedObject()
 
     @Volatile

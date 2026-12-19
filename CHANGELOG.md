@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0 - 2026-12-19
+
+### Changed
+
+- Kotlin 2.4.21, AGP 9.5.3, Gradle 9.9.4, kotlinx.coroutines 1.11.0, atomicfu 0.33.0, compileSdk 37.1.
+
+### Added
+
+- New targets: `js` (browser), `wasmJs` (browser), `macosArm64`. The library now builds for android, jvm, iosArm64,
+  iosSimulatorArm64, iosX64, macosArm64, js and wasmJs. No public API changes.
+
 ## 2.0.1 - 2026-11-12
 
 ### Fixed
