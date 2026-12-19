@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- New targets: `js` (browser), `wasmJs` (browser), `macosArm64`. The library now builds for android, jvm, iosArm64,
+  iosSimulatorArm64, iosX64, macosArm64, js and wasmJs. No public API changes.
+
 ## 2.0.1 - 2026-11-12
 
 ### Fixed
