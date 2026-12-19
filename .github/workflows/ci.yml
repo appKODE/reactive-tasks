@@ -32,3 +32,10 @@ jobs:
 
       - name: Run tests and assemble
         run: ./gradlew --no-daemon --stacktrace :library:allTests :library:assemble
+
+      - name: Check published module metadata has js and wasm-js variants
+        run: |
+          ./gradlew --no-daemon --stacktrace :library:publishToMavenLocal
+          f=$(find ~/.m2/repository/ru/kode/reactive-tasks -name "*.module" | head -1)
+          grep -q "\"org.jetbrains.kotlin.platform.type\": \"js\"" "$f"
+          grep -q "\"org.jetbrains.kotlin.wasm.target\": \"js\"" "$f"
