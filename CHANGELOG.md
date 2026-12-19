@@ -5,7 +5,6 @@
 ### Changed
 
 - Kotlin 2.4.21, AGP 9.5.3, Gradle 9.9.4, kotlinx.coroutines 1.11.0, atomicfu 0.33.0, compileSdk 37.1.
-- Android `minSdk` is now 26 (was 24).
 
 ### Added
 
